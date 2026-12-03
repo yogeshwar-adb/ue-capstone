@@ -1,6 +1,27 @@
 footer {
-  background-color: var(--light-color);
+  border-top: 4px solid var(--warm-orange);
+  background-color: var(--forest-green);
+  color: var(--cream);
   font-size: var(--body-font-size-xs);
+}
+
+footer .footer a:any-link {
+  color: var(--cream);
+}
+
+footer .footer a:any-link:hover {
+  color: var(--warm-orange);
+}
+
+footer .footer h2,
+footer .footer h3,
+footer .footer h4 {
+  color: #fff;
+}
+
+footer .footer ul {
+  padding-left: 0;
+  list-style: none;
 }
 
 footer .footer > div {
