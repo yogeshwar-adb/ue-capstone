@@ -49,8 +49,7 @@
         "title",
         "hero",
         "cards",
-        "columns",
-        "fragment"
+        "columns"
       ]
     }
   ]
