@@ -265,15 +265,15 @@
       {
         "component": "text",
         "valueType": "string",
-        "name": "title",
-        "label": "Title (H1)",
+        "name": "description",
+        "label": "Description",
         "value": ""
       },
       {
         "component": "richtext",
-        "name": "description",
+        "name": "text",
         "value": "",
-        "label": "Description",
+        "label": "Heading and Supporting Copy",
         "valueType": "string"
       },
       {
@@ -284,8 +284,8 @@
       {
         "component": "text",
         "valueType": "string",
-        "name": "primaryCtaText",
-        "label": "Primary CTA Label",
+        "name": "primaryCta_text",
+        "label": "Primary CTA Text",
         "value": ""
       },
       {
@@ -296,9 +296,25 @@
       {
         "component": "text",
         "valueType": "string",
-        "name": "secondaryCtaText",
-        "label": "Secondary CTA Label",
+        "name": "secondaryCta_text",
+        "label": "Secondary CTA Text",
         "value": ""
+      },
+      {
+        "component": "select",
+        "name": "classes",
+        "label": "Content Alignment",
+        "value": "",
+        "options": [
+          {
+            "name": "Left",
+            "value": ""
+          },
+          {
+            "name": "Centered",
+            "value": "align-center"
+          }
+        ]
       }
     ]
   }
