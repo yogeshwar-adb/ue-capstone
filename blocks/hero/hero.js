@@ -15,6 +15,7 @@ export default function decorate(block) {
   const actions = document.createElement('div');
   actions.className = 'hero-actions';
   let image;
+  let description;
 
   cells.forEach((cell, i) => {
     const role = ROLES[i];
@@ -43,19 +44,21 @@ export default function decorate(block) {
       content.append(h1);
     } else if (role === 'description') {
       cell.className = 'hero-description';
-      content.append(cell);
+      description = cell;
     } else {
       const a = cell.querySelector('a');
       if (a) {
         a.className = `button ${role === 'primary' ? 'primary' : 'secondary'}`;
-        // the CTA text field may arrive as the title while the link text is still the URL
-        const label = a.title || a.dataset.text;
-        if (label && a.textContent.trim() === a.getAttribute('href')) a.textContent = label;
+        // the CTA text field is authored as a paragraph next to the link
+        const label = [...cell.querySelectorAll('p')]
+          .find((p) => !p.querySelector('a') && p.textContent.trim());
+        if (label) a.textContent = label.textContent.trim();
         actions.append(a);
       }
     }
   });
 
+  if (description) content.append(description);
   if (actions.children.length) content.append(actions);
   block.replaceChildren(...(image ? [image] : []), content);
 }

@@ -70,15 +70,20 @@
   margin-top: 24px;
 }
 
+.hero a.button.primary,
 .hero a.button.secondary {
   border-color: #fff;
+  background-color: transparent;
   color: #fff;
 }
 
+.hero a.button.primary:hover,
+.hero a.button.primary:focus-visible,
 .hero a.button.secondary:hover,
 .hero a.button.secondary:focus-visible {
-  background-color: #fff;
-  color: var(--forest-green);
+  border-color: #fff;
+  background-color: rgb(255 255 255 / 20%);
+  color: #fff;
 }
 
 @media (width >= 900px) {
