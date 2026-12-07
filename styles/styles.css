@@ -146,6 +146,11 @@ main > div {
   margin: 40px 16px;
 }
 
+:focus-visible {
+  outline: 3px solid var(--warm-orange);
+  outline-offset: 2px;
+}
+
 input,
 textarea,
 select,
@@ -199,9 +204,9 @@ button.button:disabled {
 
 a.button.primary,
 button.button.primary {
-  border-color: var(--text-color);
-  background-color: var(--text-color);
-  color: var(--background-color);
+  border-color: var(--warm-orange);
+  background-color: var(--warm-orange);
+  color: var(--forest-green);
 }
 
 a.button.primary:hover,
