@@ -45,33 +45,25 @@
         {
           "component": "text",
           "valueType": "string",
-          "name": "imageAlt",
-          "label": "Image Alt",
-          "value": ""
-        },
-        {
-          "component": "text",
-          "valueType": "string",
           "name": "eyebrow",
-          "label": "Eyebrow",
-          "value": ""
-        },
-        {
-          "component": "text",
-          "valueType": "string",
-          "name": "title",
-          "label": "Title",
-          "value": ""
+          "label": "Eyebrow"
         },
         {
           "component": "richtext",
-          "name": "description",
+          "name": "text",
           "value": "",
-          "label": "Description",
+          "label": "Title",
           "valueType": "string"
         },
         {
+          "component": "textarea",
+          "valueType": "string",
+          "name": "text_description",
+          "label": "Description"
+        },
+        {
           "component": "aem-content",
+          "valueType": "string",
           "name": "link",
           "label": "Link"
         },
@@ -79,8 +71,7 @@
           "component": "text",
           "valueType": "string",
           "name": "linkText",
-          "label": "Link Label",
-          "value": ""
+          "label": "Link Label"
         }
       ]
     }

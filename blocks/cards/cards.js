@@ -1,49 +1,43 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
 
-const ROLES = ['image', 'eyebrow', 'title', 'description', 'link'];
-
-/**
- * Decorates cards. Cell order per card: image, eyebrow, title, description, link.
- * @param {Element} block The cards block element
- */
 export default function decorate(block) {
+  /* change to ul, li */
   const ul = document.createElement('ul');
   [...block.children].forEach((row) => {
     const li = document.createElement('li');
     moveInstrumentation(row, li);
-    [...row.children].forEach((cell, i) => {
-      const role = ROLES[i];
-      if (!cell.textContent.trim() && !cell.querySelector('picture, a')) return;
-      if (role === 'image') {
-        cell.className = 'cards-card-image';
-        li.append(cell);
-        return;
+    while (row.firstElementChild) li.append(row.firstElementChild);
+    // Expand the grouped title/description cell to retain the existing card layout.
+    if (li.children.length === 4
+      && (li.lastElementChild.querySelector('a') || !li.lastElementChild.textContent.trim())) {
+      const copy = li.children[2];
+      const description = document.createElement('div');
+      if (copy.children.length > 1) description.append(copy.lastElementChild);
+      copy.after(description);
+    }
+    const linkCell = li.children[4];
+    const labelCell = li.children[5];
+    const featureLink = linkCell?.querySelector('a');
+    const label = labelCell?.textContent.trim();
+    if (featureLink && label) featureLink.textContent = label;
+    if (labelCell) {
+      if (featureLink) moveInstrumentation(labelCell, featureLink);
+      labelCell.remove();
+    }
+    const bodyClasses = ['eyebrow', 'title', 'description'];
+    let bodyIndex = 0;
+    [...li.children].forEach((div, index) => {
+      if (index === 4) {
+        div.className = 'cards-card-body cards-card-link';
+        div.querySelectorAll('a.button').forEach((link) => {
+          link.classList.remove('button', 'primary', 'secondary', 'accent');
+        });
+      } else if (div.children.length === 1 && div.querySelector('picture')) div.className = 'cards-card-image';
+      else {
+        div.className = `cards-card-body cards-card-${bodyClasses[bodyIndex] || 'extra'}`;
+        bodyIndex += 1;
       }
-      const body = li.querySelector('.cards-card-body') || document.createElement('div');
-      body.className = 'cards-card-body';
-      if (role === 'eyebrow') {
-        const p = document.createElement('p');
-        p.className = 'cards-card-eyebrow';
-        p.textContent = cell.textContent.trim();
-        moveInstrumentation(cell, p);
-        body.append(p);
-      } else if (role === 'title') {
-        const h3 = document.createElement('h3');
-        h3.textContent = cell.textContent.trim();
-        moveInstrumentation(cell, h3);
-        body.append(h3);
-      } else if (role === 'description') {
-        cell.className = 'cards-card-description';
-        body.append(cell);
-      } else {
-        const a = cell.querySelector('a');
-        if (a) {
-          a.className = 'cards-card-link';
-          body.append(a);
-        }
-      }
-      if (!body.parentElement) li.append(body);
     });
     ul.append(li);
   });

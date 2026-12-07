@@ -3,73 +3,193 @@
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(auto-fill, minmax(257px, 1fr));
   gap: 24px;
 }
 
 .cards > ul > li {
   display: flex;
   flex-direction: column;
+  border-radius: 16px;
   overflow: hidden;
-  border-radius: 12px;
   background-color: var(--background-color);
-  box-shadow: 0 2px 12px rgb(31 61 43 / 12%);
+  box-shadow: 0 2px 12px rgb(0 0 0 / 8%);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cards > ul > li:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgb(20 42 54 / 20%);
+}
+
+.cards .cards-card-body {
+  margin: 0;
+  padding: 0 16px;
+}
+
+.cards .cards-card-body > :first-child {
+  margin-top: 0;
+}
+
+.cards .cards-card-body > :last-child {
+  margin-bottom: 0;
+}
+
+.cards .cards-card-eyebrow {
+  align-self: flex-start;
+  margin: 16px 16px 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgb(215 236 220 / 25%);
+  background: linear-gradient(135deg, #142a36, #1f4a57);
+  color: #d7ecdc;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  box-shadow: 0 4px 10px rgb(20 42 54 / 25%);
+}
+
+.cards .cards-card-title {
+  margin-top: 10px;
+  color: #142a36;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.cards .cards-card-description {
+  margin: 8px 0 16px;
+  color: #6b6b6b;
+  font-size: 14px;
+  line-height: 1.5;
 }
 
 .cards .cards-card-image {
   line-height: 0;
 }
 
+.cards .cards-card-link {
+  margin: auto 0 16px;
+}
+
+.cards .cards-card-link p {
+  margin: 0;
+}
+
+.cards .cards-card-link a:any-link {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  max-width: 100%;
+  min-height: 44px;
+  margin-top: 12px;
+  padding: 10px 18px;
+  border: 1px solid #b9d9c1;
+  border-radius: 999px;
+  background-color: #eef6f0;
+  color: #1f4a57;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: none;
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.cards .cards-card-link a::after {
+  content: "\2192";
+  flex-shrink: 0;
+  transition: transform 0.3s;
+}
+
+.cards .cards-card-link a:hover,
+.cards .cards-card-link a:focus-visible {
+  border-color: #1f4a57;
+  background-color: #1f4a57;
+  color: #fff;
+}
+
+.cards .cards-card-link a:hover::after,
+.cards .cards-card-link a:focus-visible::after {
+  transform: translateX(3px);
+}
+
+.cards .cards-card-link a:focus-visible {
+  outline: 2px solid #1f4a57;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cards .cards-card-link a,
+  .cards .cards-card-link a::after {
+    transition: none;
+  }
+}
+
+.cards .cards-card-image:empty,
+.cards .cards-card-body:empty,
+.cards .cards-card-image picture:empty {
+  display: none;
+}
+
+/* cards without an image */
+.cards > ul > li:not(:has(.cards-card-image)) {
+  min-height: auto;
+  padding: 16px;
+  gap: 0;
+}
+
+.cards > ul > li:not(:has(.cards-card-image)) .cards-card-body {
+  padding: 0;
+}
+
+.cards > ul > li:not(:has(.cards-card-image)) .cards-card-eyebrow {
+  margin: 0;
+}
+
+/* cards without an image: cell 1 is empty, so cells 2-4 = eyebrow, title, description */
+.cards > ul > li:not(:has(.cards-card-image)) > div:nth-child(2) {
+  align-self: flex-start;
+  margin: 0 0 10px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 1px solid rgb(215 236 220 / 25%);
+  background: linear-gradient(135deg, #142a36, #1f4a57);
+  color: #d7ecdc;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  box-shadow: 0 4px 10px rgb(20 42 54 / 25%);
+}
+
+.cards > ul > li:not(:has(.cards-card-image)) > div:nth-child(3) {
+  margin: 0 0 8px;
+  color: #142a36;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.cards > ul > li:not(:has(.cards-card-image)) > div:nth-child(4) {
+  margin: 0;
+  color: #6b6b6b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.cards .cards-card-body:has(+ .cards-card-link:not(:empty)) {
+  margin-bottom: 0;
+}
+
 .cards > ul > li img {
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-}
-
-.cards .cards-card-body {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  margin: 16px 20px 20px;
-}
-
-.cards .cards-card-eyebrow {
-  margin: 0;
-  color: var(--warm-orange);
-  font-size: var(--body-font-size-xs);
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.cards .cards-card-body h3 {
-  margin: 4px 0;
-  color: var(--forest-green);
-  font-size: var(--heading-font-size-m);
-}
-
-.cards .cards-card-description {
-  flex: 1;
-}
-
-.cards .cards-card-description p {
-  margin: 0.4em 0 0;
-}
-
-.cards .cards-card-link {
-  align-self: flex-start;
-  margin-top: 12px;
-  font-weight: 700;
-}
-
-@media (width >= 600px) {
-  .cards > ul {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (width >= 900px) {
-  .cards > ul {
-    grid-template-columns: repeat(3, 1fr);
-  }
 }
