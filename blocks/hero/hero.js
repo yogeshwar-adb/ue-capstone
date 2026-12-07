@@ -1,10 +1,11 @@
 import { createOptimizedPicture } from '../../scripts/aem.js';
 import { moveInstrumentation } from '../../scripts/scripts.js';
 
-const ROLES = ['image', 'eyebrow', 'title', 'description', 'primary', 'secondary'];
+const ROLES = ['image', 'eyebrow', 'description', 'title', 'primary', 'secondary'];
 
 /**
- * Decorates the hero. Cell order: image, eyebrow, title, description, primary CTA, secondary CTA.
+ * Decorates the hero. Cell order follows the model: image, eyebrow, description, title,
+ * primary CTA, secondary CTA.
  * @param {Element} block The hero block element
  */
 export default function decorate(block) {
@@ -47,6 +48,9 @@ export default function decorate(block) {
       const a = cell.querySelector('a');
       if (a) {
         a.className = `button ${role === 'primary' ? 'primary' : 'secondary'}`;
+        // the CTA text field may arrive as the title while the link text is still the URL
+        const label = a.title || a.dataset.text;
+        if (label && a.textContent.trim() === a.getAttribute('href')) a.textContent = label;
         actions.append(a);
       }
     }
