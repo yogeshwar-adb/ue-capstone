@@ -125,6 +125,25 @@ export default async function decorate(block) {
   nav.id = 'nav';
   while (fragment.firstElementChild) nav.append(fragment.firstElementChild);
 
+  // nav authored as a single columns block: [brand | menu + search + cta]
+  // flatten it into the brand / sections / tools sections the styles expect
+  const columnsRow = nav.querySelector('.columns > div');
+  if (nav.children.length === 1 && columnsRow?.children.length >= 2) {
+    const [brandCell, menuCell] = columnsRow.children;
+    const brand = document.createElement('div');
+    brand.append(...brandCell.children);
+    const sections = document.createElement('div');
+    const sectionsWrapper = document.createElement('div');
+    sectionsWrapper.className = 'default-content-wrapper';
+    const tools = document.createElement('div');
+    [...menuCell.children].forEach((el) => {
+      (el.tagName === 'UL' ? sectionsWrapper : tools).append(el);
+    });
+    sections.append(sectionsWrapper);
+    nav.textContent = '';
+    nav.append(brand, sections, tools);
+  }
+
   const classes = ['brand', 'sections', 'tools'];
   classes.forEach((c, i) => {
     const section = nav.children[i];
@@ -132,7 +151,7 @@ export default async function decorate(block) {
   });
 
   const navBrand = nav.querySelector('.nav-brand');
-  const brandLink = navBrand.querySelector('.button');
+  const brandLink = navBrand?.querySelector('.button');
   if (brandLink) {
     brandLink.className = '';
     brandLink.closest('.button-container').className = '';

@@ -10,20 +10,9 @@
  * governing permissions and limitations under the License.
  */
 
+@import url('./color.css');
+
 :root {
-  /* colors */
-  --background-color: white;
-  --light-color: #f8f8f8;
-  --dark-color: #505050;
-  --text-color: #131313;
-  --link-color: #3b63fb;
-  --link-hover-color: #1d3ecf;
-
-  /* palette */
-  --forest-green: #1f4d36;
-  --warm-orange: #e8833a;
-  --cream: #f6efe2;
-
   /* fonts */
   --body-font-family: roboto, roboto-fallback, sans-serif;
   --heading-font-family: roboto-condensed, roboto-condensed-fallback, sans-serif;
@@ -336,4 +325,72 @@ main .section.highlight {
 
 main .section.highlight {
   background-color: var(--cream);
+}
+
+/* default content: section headings and copy */
+main .default-content-wrapper > h1,
+main .default-content-wrapper > h2 {
+  position: relative;
+  margin: 0 0 24px;
+  padding-bottom: 16px;
+  color: var(--forest-green);
+  font-size: var(--heading-font-size-xl);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+main .default-content-wrapper > h1::after,
+main .default-content-wrapper > h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 64px;
+  height: 4px;
+  border-radius: 2px;
+  background-color: var(--warm-orange);
+}
+
+main .default-content-wrapper > p {
+  max-width: 820px;
+  color: var(--dark-color);
+  font-size: var(--body-font-size-s);
+  line-height: 1.7;
+}
+
+main .default-content-wrapper > p.button-wrapper {
+  display: inline-block;
+  margin: 24px 12px 0 0;
+}
+
+/* sections that only contain text get a soft background band */
+main > .section:not(:has(.block)) {
+  margin: 0;
+  padding: 56px 0;
+  background-color: var(--cream);
+}
+
+main > .section:has(.cards-wrapper) {
+  margin: 56px 0;
+}
+
+main .section .cards-wrapper {
+  margin-top: 32px;
+}
+
+main .section .default-content-wrapper + .cards-wrapper {
+  margin-top: 32px;
+}
+
+/* secondary buttons on light backgrounds */
+main .default-content-wrapper a.button.secondary {
+  border-color: var(--forest-green);
+  color: var(--forest-green);
+}
+
+main .default-content-wrapper a.button.secondary:hover,
+main .default-content-wrapper a.button.secondary:focus-visible {
+  border-color: var(--forest-green);
+  background-color: var(--forest-green);
+  color: var(--color-neutral-pure-white);
 }

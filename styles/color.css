@@ -1,0 +1,38 @@
+:root {
+  /* primary colors */
+  --color-primary-sahyadri-green: #1b5e20;
+  --color-primary-mountain-blue: #0d47a1;
+  --color-primary-sunrise-orange: #f57c00;
+  --color-primary-sunset-yellow: #ffc107;
+
+  /* secondary colors */
+  --color-secondary-river-teal: #2e7d6b;
+  --color-secondary-earth-brown: #795548;
+  --color-secondary-slate-gray: #37474f;
+  --color-secondary-light-sand: #f9f7f2;
+
+  /* accent colors */
+  --color-accent-red: #e53935;
+  --color-accent-pink: #ec407a;
+  --color-accent-cyan: #26c6da;
+  --color-accent-fresh-green: #8bc34a;
+  --color-accent-purple: #7e57c2;
+
+  /* neutrals */
+  --color-neutral-rich-black: #212121;
+  --color-neutral-medium-gray: #616161;
+  --color-neutral-border-gray: #e0e0e0;
+  --color-neutral-pure-white: #fff;
+
+  /* semantic aliases used across the site */
+  --background-color: var(--color-secondary-light-sand);
+  --surface-color: var(--color-neutral-pure-white);
+  --light-color: var(--color-neutral-pure-white);
+  --dark-color: var(--color-neutral-medium-gray);
+  --text-color: var(--color-neutral-rich-black);
+  --link-color: var(--color-primary-mountain-blue);
+  --link-hover-color: var(--color-primary-sunrise-orange);
+  --forest-green: var(--color-primary-sahyadri-green);
+  --warm-orange: var(--color-primary-sunrise-orange);
+  --cream: var(--color-secondary-light-sand);
+}

@@ -16,7 +16,7 @@ footer .footer a:any-link:hover {
 footer .footer h2,
 footer .footer h3,
 footer .footer h4 {
-  color: #fff;
+  color: var(--color-neutral-pure-white);
 }
 
 footer .footer ul {

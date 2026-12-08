@@ -11,7 +11,7 @@
   padding: 64px 24px;
   box-sizing: border-box;
   background-color: var(--forest-green);
-  color: #fff;
+  color: var(--color-neutral-pure-white);
   isolation: isolate;
 }
 
@@ -25,7 +25,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgb(15 35 24 / 85%), rgb(15 35 24 / 35%));
+  background: linear-gradient(90deg, rgb(33 33 33 / 80%), rgb(33 33 33 / 35%));
 }
 
 .hero .hero-image picture,
@@ -54,7 +54,7 @@
 .hero h1 {
   max-width: 14ch;
   margin: 0.2em 0;
-  color: #fff;
+  color: var(--color-neutral-pure-white);
   font-size: clamp(40px, 8vw, 72px);
 }
 
@@ -72,18 +72,18 @@
 
 .hero a.button.primary,
 .hero a.button.secondary {
-  border-color: #fff;
+  border-color: var(--color-neutral-pure-white);
   background-color: transparent;
-  color: #fff;
+  color: var(--color-neutral-pure-white);
 }
 
 .hero a.button.primary:hover,
 .hero a.button.primary:focus-visible,
 .hero a.button.secondary:hover,
 .hero a.button.secondary:focus-visible {
-  border-color: #fff;
+  border-color: var(--color-neutral-pure-white);
   background-color: rgb(255 255 255 / 20%);
-  color: #fff;
+  color: var(--color-neutral-pure-white);
 }
 
 @media (width >= 900px) {

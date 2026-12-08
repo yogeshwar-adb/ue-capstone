@@ -42,3 +42,47 @@
     flex-direction: row-reverse;
   }
 }
+
+/* feature layout: image + story */
+.columns img {
+  box-shadow: 0 12px 32px rgb(20 42 54 / 20%);
+}
+
+.columns h1,
+.columns h2 {
+  margin-top: 0;
+  color: var(--forest-green);
+  font-size: var(--heading-font-size-xl);
+  text-transform: uppercase;
+}
+
+.columns p {
+  color: var(--dark-color);
+  font-size: var(--body-font-size-s);
+  line-height: 1.7;
+}
+
+.columns .button-wrapper,
+.columns p:has(> strong > a) {
+  margin-top: 24px;
+}
+
+.columns a.button.primary:any-link {
+  border-color: var(--warm-orange);
+  background-color: var(--warm-orange);
+  color: var(--color-neutral-pure-white);
+}
+
+.columns a.button.primary:hover,
+.columns a.button.primary:focus-visible {
+  border-color: var(--forest-green);
+  background-color: var(--forest-green);
+  color: var(--color-neutral-pure-white);
+}
+
+@media (width >= 900px) {
+  .columns > div > .columns-img-col img {
+    max-height: 560px;
+    object-fit: cover;
+  }
+}
